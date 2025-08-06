@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Health Monitoring System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Splash Screen -->
+  <section id="splash">
+    <div class="splash-content">
+      <h1>📊 Student Health Monitoring</h1>
+      <p>Track your physical and mental well-being, stay informed, and get real-time counselor support.</p>
+      <button onclick="showLogin()">Get Started</button>
+    </div>
+  </section>
+
+  <!-- Login -->
+  <section id="login-section" style="display:none;">
+    <div class="login-box">
+      <h2>Login</h2>
+      <input type="text" id="username" placeholder="Username">
+      <input type="password" id="password" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <p id="login-message" style="color:red;"></p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div id="main-content" style="display:none;">
+    <aside class="sidebar">
+      <h2>Menu</h2>
+      <ul>
+        <li onclick="showSection('checkin')">📝 Check-In</li>
+        <li onclick="showSection('insights')">📈 Insights</li>
+        <li onclick="showSection('contact')">💬 Counselor</li>
+        <li onclick="showSection('services')">🛠 Services</li>
+        <li onclick="showSection('help')">🆘 Help & Support</li>
+        <li onclick="exportCSV()">📤 Export Data</li>
+        <li onclick="logout()">🚪 Logout</li>
+      </ul>
+    </aside>
+
+    <div class="content">
+      <header>
+        <h1>Student Dashboard</h1>
+        <p id="student-name"></p>
+      </header>
+
+      <!-- Check-In -->
+      <section class="card" id="checkin">
+        <h2>Daily Health Check-In</h2>
+        <label>Mood:</label>
+        <input type="text" id="mood" placeholder="Happy, Sad, Anxious...">
+        <label>Hours of Sleep:</label>
+        <input type="number" id="sleep" placeholder="e.g. 7">
+        <label>Physical Activity (minutes):</label>
+        <input type="number" id="activity" placeholder="e.g. 30">
+        <label>Height (cm):</label>
+        <input type="number" id="height" placeholder="e.g. 170">
+        <label>Weight (kg):</label>
+        <input type="number" id="weight" placeholder="e.g. 65">
+        <label>Stress Level:</label>
+        <input type="range" id="stress" min="1" max="10">
+        <label>Notes:</label>
+        <textarea id="notes" placeholder="Anything else..."></textarea>
+        <button onclick="submitCheckin()">Save Check-In</button>
+      </section>
+
+      <!-- Insights -->
+      <section class="card" id="insights" style="display:none;">
+        <h2>Wellness Insights</h2>
+        <ul id="insight-list"></ul>
+        <canvas id="sleepChart" height="100"></canvas>
+        <canvas id="activityChart" height="100"></canvas>
+      </section>
+
+      <!-- Counselor Chat -->
+      <section class="card" id="contact" style="display:none;">
+        <h2>Counselor Chat</h2>
+        <div id="chat-box"></div>
+        <input type="text" id="chat-input" placeholder="Type a message...">
+        <button onclick="sendMessage()">Send</button>
+      </section>
+
+      <!-- Services -->
+      <section class="card" id="services" style="display:none;">
+        <h2>Our Services</h2>
+        <div class="service-list">
+          <div class="service-card">🩺 Daily Health Tracking</div>
+          <div class="service-card">📊 BMI Calculation & Tips</div>
+          <div class="service-card">😊 Mood & Stress Monitoring</div>
+          <div class="service-card">💤 Sleep Analysis</div>
+          <div class="service-card">💬 Real-Time Counselor Chat</div>
+          <div class="service-card">📤 Data Export</div>
+          <div class="service-card">🆘 24/7 Helpdesk</div>
+        </div>
+      </section>
+
+      <!-- Help & Support -->
+      <section class="card" id="help" style="display:none;">
+        <h2>Help & Support</h2>
+        <p><strong>Email:</strong> support@healthmonitor.com</p>
+        <p><strong>Phone:</strong> +91 98765 43210</p>
+        <h3>FAQ</h3>
+        <ul>
+          <li><strong>Q:</strong> How do I log in?<br><strong>A:</strong> Use your registered username and password.</li>
+          <li><strong>Q:</strong> How to export data?<br><strong>A:</strong> Go to "Export Data" in menu.</li>
+          <li><strong>Q:</strong> How to contact counselor?<br><strong>A:</strong> Use the chat option in the dashboard.</li>
+        </ul>
+        <h3>Request Help</h3>
+        <textarea id="help-message" placeholder="Describe your issue..."></textarea>
+        <button onclick="submitHelp()">Submit Request</button>
+      </section>
+
+      <footer>
+        &copy; 2025 Student Health Monitoring System | Designed for BMSIT IDT Project
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
